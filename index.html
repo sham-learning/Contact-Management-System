@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ContactHub - Contact Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2>ContactHub</h2>
+        <p class="subtitle">Contact Management System</p>
+
+        <nav>
+            <button class="nav-btn active" onclick="showAll()">All Contacts</button>
+            <button class="nav-btn" onclick="openForm()">Add Contact</button>
+            <button class="nav-btn" onclick="document.getElementById('importFile').click()">Import JSON</button>
+            <button class="nav-btn" onclick="exportContacts()">Export JSON</button>
+        </nav>
+
+        <p class="footer">ContactHub © 2026</p>
+    </aside>
+
+    <main class="main-content">
+
+        <header>
+            <div>
+                <h1>Contact Management</h1>
+                <p>Manage and organize all your contacts in one place.</p>
+            </div>
+            <button class="primary-btn" onclick="openForm()">+ Add Contact</button>
+        </header>
+
+        <section class="stats">
+            <div class="stat-card">
+                <p>Total Contacts</p>
+                <h2 id="totalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Personal Contacts</p>
+                <h2 id="personalCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Work Contacts</p>
+                <h2 id="workCount">0</h2>
+            </div>
+        </section>
+
+        <section class="toolbar">
+            <input type="search" id="searchInput"
+                placeholder="Search by name, phone or email...">
+
+            <select id="categoryFilter">
+                <option value="All">All Categories</option>
+                <option value="Personal">Personal</option>
+                <option value="Work">Work</option>
+                <option value="Family">Family</option>
+                <option value="Other">Other</option>
+            </select>
+        </section>
+
+        <section class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Category</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="contactList"></tbody>
+            </table>
+
+            <div id="emptyState">
+                <h3>No contacts found</h3>
+                <p>Add a new contact to get started.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <div class="modal" id="contactModal">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <h2 id="formTitle">Add Contact</h2>
+                <button class="close-btn" onclick="closeForm()">&times;</button>
+            </div>
+
+            <form id="contactForm">
+
+                <input type="hidden" id="contactId">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name"
+                    placeholder="Enter full name" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone"
+                    placeholder="Enter phone number"
+                    pattern="[0-9+() -]{7,20}" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter email address">
+
+                <label for="category">Category</label>
+                <select id="category" required>
+                    <option value="Personal">Personal</option>
+                    <option value="Work">Work</option>
+                    <option value="Family">Family</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="address">Address</label>
+                <textarea id="address"
+                    placeholder="Enter address"></textarea>
+
+                <div class="form-actions">
+                    <button type="button" class="cancel-btn"
+                        onclick="closeForm()">Cancel</button>
+                    <button type="submit" class="primary-btn">
+                        Save Contact
+                    </button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="viewModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Contact Details</h2>
+                <button class="close-btn"
+                    onclick="closeView()">&times;</button>
+            </div>
+            <div id="contactDetails"></div>
+        </div>
+    </div>
+
+    <input type="file" id="importFile"
+        accept=".json,application/json" hidden>
+
+    <div id="toast" role="status"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
